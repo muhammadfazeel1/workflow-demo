@@ -1,0 +1,231 @@
+/* Full height of parent (parent is flex:1 below header) */
+.workflow-visual-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  min-width: 0;
+  flex: 1;
+}
+
+.workflow-visual-root .workflow-visual-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.workflow-visual-root .workflow-palette {
+  width: 240px;
+  flex-shrink: 0;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--muted, #f9fafb);
+  overflow-y: auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.workflow-visual-root .workflow-palette .workflow-palette-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+  color: var(--foreground, #111827);
+}
+
+.workflow-visual-root .workflow-palette .workflow-palette-item {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 6px;
+  cursor: grab;
+  font-size: 0.875rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.workflow-visual-root .workflow-palette .workflow-palette-item:hover {
+  background: var(--accent, #f3f4f6);
+  border-color: var(--ring, #94a3b8);
+}
+
+.workflow-visual-root .workflow-palette .workflow-palette-item:active {
+  cursor: grabbing;
+}
+
+.workflow-visual-root .workflow-canvas-wrap {
+  flex: 1;
+  min-width: 200px;
+  min-height: 300px;
+  height: 100%;
+  position: relative;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  background: var(--muted, #f8f9fa);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.workflow-visual-root .workflow-canvas-wrap .react-flow {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+.workflow-visual-root .workflow-canvas-wrap .react-flow__renderer {
+  width: 100%;
+  height: 100%;
+}
+
+.workflow-visual-root .workflow-inspector {
+  width: 320px;
+  flex-shrink: 0;
+  overflow: auto;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive: stack inspector under canvas on narrow screens */
+@media (max-width: 900px) {
+  .workflow-visual-root .workflow-visual-main {
+    flex-wrap: wrap;
+  }
+  .workflow-visual-root .workflow-canvas-wrap {
+    flex: 1 1 100%;
+    min-height: 50vh;
+  }
+  .workflow-visual-root .workflow-inspector {
+    flex: 1 1 100%;
+    width: 100%;
+    max-height: 40vh;
+  }
+}
+
+/* Node: single box, handles inside. nopan = prevent pane pan when over node */
+.workflow-node-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 100px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+}
+
+.workflow-node-box:active {
+  cursor: grabbing;
+}
+
+.workflow-node-box .workflow-node-handle-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.workflow-node-box .workflow-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px 4px;
+  min-height: 28px;
+}
+
+.workflow-node-box .workflow-node-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-node-box .workflow-node-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  cursor: default;
+}
+
+.workflow-node-box .workflow-node-icons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.workflow-node-box .workflow-node-icons button:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #111;
+}
+
+.workflow-node-box .workflow-node-icons button:active {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Drag handle: only this area starts node drag (icons have nodrag) */
+.workflow-node-drag-handle {
+  flex: 1;
+  min-width: 0;
+  cursor: grab;
+}
+
+.workflow-node-box .workflow-node-type {
+  font-size: 10px;
+  color: #666;
+  padding: 0 8px 6px;
+}
+
+/* React Flow: nodrag so icon row doesn't trigger node drag */
+.workflow-node-box .nodrag {
+  cursor: default;
+}
+
+/* Handles: larger hit area, centered inside node */
+.workflow-node-handle {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  cursor: pointer !important;
+  pointer-events: all !important;
+  border: 2px solid #2196f3 !important;
+  background: #fff !important;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.workflow-node-handle:hover {
+  background: #2196f3 !important;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.35);
+}
+
+.workflow-node-handle-target {
+  border-color: #4caf50 !important;
+}
+
+.workflow-node-handle-target:hover {
+  background: #4caf50 !important;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.35);
+}
