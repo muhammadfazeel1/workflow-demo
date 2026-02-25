@@ -1,5 +1,6 @@
 import { Router } from "express";
 import Request from "../models/Request.js";
+import { getRuntime } from "../controllers/debug.controller.js";
 
 const router = Router();
 
@@ -18,5 +19,11 @@ router.get("/request/:id", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+/**
+ * GET /debug/runtime/:requestId
+ * Returns workflowRuntime, currentSteps, and history for observability.
+ */
+router.get("/runtime/:requestId", getRuntime);
 
 export default router;

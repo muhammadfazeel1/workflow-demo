@@ -4,6 +4,8 @@ import { client } from "../api/client.js";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/Card.jsx";
 import { Badge } from "../components/ui/Badge.jsx";
 import { Alert } from "../components/ui/Alert.jsx";
+import { WorkflowProgressBar } from "../components/WorkflowProgressBar.jsx";
+import { RuntimeInspector } from "../components/RuntimeInspector.jsx";
 
 function statusVariant(status) {
   if (status === "IN_PROGRESS" || status === "ACTIVE") return "info";
@@ -16,6 +18,7 @@ export default function RequestDetail() {
   const { id } = useParams();
   const [request, setRequest] = useState(null);
   const [error, setError] = useState("");
+  const [showRuntime, setShowRuntime] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -48,10 +51,21 @@ export default function RequestDetail() {
 
   return (
     <div className="max-w-3xl space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Request {String(request._id).slice(-8)}</h1>
-        <p className="text-muted-foreground mt-1 text-sm">Request details and workflow progress</p>
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Request {String(request._id).slice(-8)}</h1>
+          <p className="text-muted-foreground mt-1 text-sm">Request details and workflow progress</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowRuntime((v) => !v)}
+          className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium shadow-xs hover:bg-muted"
+        >
+          {showRuntime ? "Hide runtime inspector" : "Show runtime inspector"}
+        </button>
       </div>
+
+      <WorkflowProgressBar history={history} />
 
       <Card>
         <CardHeader className="pb-4">
@@ -96,6 +110,8 @@ export default function RequestDetail() {
           </div>
         </CardContent>
       </Card>
+
+      {showRuntime && <RuntimeInspector requestId={String(request._id)} />}
 
       <Card>
         <CardHeader className="pb-4">

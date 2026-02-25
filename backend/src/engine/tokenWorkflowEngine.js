@@ -322,11 +322,25 @@ export class WorkflowEngine {
     this.request.history.push({
       type: "MERGE_ARRIVAL",
       at: new Date(),
-      meta: { mergeNodeId, arrived: state.arrived, expected: state.expected },
+      meta: {
+        mergeNodeId,
+        arrived: state.arrived,
+        expected: state.expected,
+        waiting: state.arrived < state.expected,
+      },
     });
 
     if (state.arrived < state.expected) {
-      // Wait for other branches.
+      // Still waiting for other branches to arrive at this merge.
+      this.request.history.push({
+        type: "MERGE_WAITING",
+        at: new Date(),
+        meta: {
+          mergeNodeId,
+          arrived: state.arrived,
+          expected: state.expected,
+        },
+      });
       return null;
     }
 

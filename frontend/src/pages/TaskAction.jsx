@@ -9,6 +9,7 @@ import { FormField } from "../components/ui/FormField.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { Dialog } from "../components/ui/dialog.jsx";
 import { Badge } from "../components/ui/Badge.jsx";
+import { WorkflowProgressBar } from "../components/WorkflowProgressBar.jsx";
 
 export default function TaskAction() {
   const { requestId, stepId } = useParams();
@@ -94,11 +95,14 @@ export default function TaskAction() {
 
   return (
     <div className="w-full px-6 py-6 space-y-6">
-      <div className="flex items-center justify-between mb-2">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{task.node?.title || stepId}</h1>
-          <p className="text-muted-foreground mt-1 text-sm">Request: {requestId}</p>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">{task.node?.title || stepId}</h1>
+            <p className="text-muted-foreground mt-1 text-sm">Request: {requestId}</p>
+          </div>
         </div>
+        <WorkflowProgressBar history={request.history || []} compact />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
